@@ -1,21 +1,27 @@
 .site-intro{display:none}
 .intro-pending{overflow:hidden}
-.intro-pending .site-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse 42% 52% at 50% 49%,#3b2736 0%,#201923 58%,#121218 100%);isolation:isolate;animation:intro-background 4.9s ease-in-out both}
-.intro-stage{position:relative;width:min(760px,100vw);height:320px;display:grid;place-items:center}
+.intro-pending .site-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#292233 0%,#181720 57%,#111218 100%);opacity:1;isolation:isolate}
+.intro-stage{position:relative;width:min(560px,100vw);height:min(560px,100vw);display:grid;place-items:center}
 .intro-light{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(75px);pointer-events:none;opacity:0}
-.intro-light-one{background:#e0788080;left:-15%;top:-50%;animation:light-one 4.9s ease-in-out both}
-.intro-light-two{background:#8874d76b;right:-15%;bottom:-50%;animation:light-two 4.9s ease-in-out both}
-.intro-wordmark{position:relative;z-index:2;width:420px;height:180px;overflow:hidden;mix-blend-mode:screen;opacity:0;filter:drop-shadow(0 0 7px #f7b7da) drop-shadow(0 0 26px #e977c0);animation:wordmark-enter 1.15s .45s cubic-bezier(.16,.78,.2,1) forwards,wordmark-breathe 2.8s 1.65s ease-in-out infinite}
-.intro-wordmark img{position:absolute;display:block;width:720px;max-width:none;height:590px;left:-150px;top:-245px;filter:grayscale(1) invert(1) contrast(5) brightness(1.7)}
-.intro-line{position:absolute;z-index:3;top:76%;left:50%;width:0;height:2px;background:linear-gradient(90deg,transparent,#eaa8ca,#aba4f0,transparent);transform:translateX(-50%);box-shadow:0 0 18px #ee9fc8;animation:line-draw 1.25s 1.05s ease-out forwards,line-fade 1.2s 3.65s forwards}
+.intro-light-one{background:#a7538866;left:-32%;top:-27%;animation:light-one 4s ease-in-out both}
+.intro-light-two{background:#6263ad66;right:-32%;bottom:-27%;animation:light-two 4s ease-in-out both}
+.intro-logo{position:relative;z-index:2;width:min(430px,76vw);aspect-ratio:1;display:grid;place-items:center;opacity:0;clip-path:circle(0 at 50% 50%);transform:scale(.88) rotate(-8deg);filter:drop-shadow(0 0 0 transparent);animation:logo-reveal 1.65s .35s cubic-bezier(.2,.72,.16,1) forwards,logo-hold 2.4s 2s ease-in-out infinite}
+.intro-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.intro-sheen{position:absolute;z-index:3;top:50%;left:50%;width:min(430px,76vw);aspect-ratio:1;border-radius:50%;pointer-events:none;overflow:hidden;transform:translate(-50%,-50%);opacity:0;animation:sheen-show .1s 1.6s forwards}
+.intro-sheen::before{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 42%,#ffffff00 46%,#fff8 49%,#ffffff00 52%,transparent 56%);transform:translateX(-100%) rotate(9deg);animation:sheen-pass 1.2s 1.7s ease-in-out forwards}
 .intro-pending .header,.intro-pending main,.intro-pending footer{visibility:hidden}
 .intro-exiting .header,.intro-exiting main,.intro-exiting footer{visibility:visible}
-.intro-exiting .site-intro{animation:intro-exit .62s cubic-bezier(.72,0,.2,1) forwards}
-@keyframes intro-background{0%{background-size:120% 120%}100%{background-size:100% 100%}}@keyframes light-one{15%{opacity:.24;transform:translate(0,0)}60%{opacity:.34;transform:translate(23%,13%)}100%{opacity:.18;transform:translate(35%,4%)}}@keyframes light-two{15%{opacity:.12;transform:translate(0,0)}60%{opacity:.28;transform:translate(-22%,-10%)}100%{opacity:.15;transform:translate(-30%,0)}}@keyframes wordmark-enter{from{opacity:0;transform:translateY(17px) scale(.96);filter:blur(12px) drop-shadow(0 0 0 #f7b7da)}to{opacity:1;transform:none;filter:drop-shadow(0 0 8px #f7b7da) drop-shadow(0 0 26px #e977c0)}}@keyframes wordmark-breathe{50%{filter:drop-shadow(0 0 15px #f8c4de) drop-shadow(0 0 46px #f987c9)}}@keyframes line-draw{to{width:min(380px,65vw)}}@keyframes line-fade{to{opacity:0}}@keyframes intro-exit{to{opacity:0;transform:scale(1.035);filter:blur(8px)}}
-.brand-image{display:block;width:150px;height:64px;overflow:hidden;background:#e8e1db;border-radius:8px;position:relative;flex:none}
-.brand-image span{position:absolute;inset:0;display:block;color:inherit}
-.brand-image img{position:absolute;width:270px;max-width:none;height:221px;left:-45px;top:-96px;display:block}
-.footer .brand-image{width:150px;height:64px}
-@media(max-width:700px){.intro-stage{height:250px}.intro-wordmark{width:280px;height:120px}.intro-wordmark img{width:450px;height:369px;left:-85px;top:-153px}.intro-line{top:78%}.brand-image{width:120px;height:54px}.brand-image img{width:216px;height:177px;left:-36px;top:-77px}.footer .brand-image{width:120px;height:54px}}
+.intro-pending.intro-exiting .site-intro{opacity:0;transition:opacity .48s ease}
+.intro-exiting .intro-logo,.intro-exiting .intro-sheen{opacity:0!important;animation:none!important}
+@keyframes logo-reveal{0%{opacity:0;clip-path:circle(0 at 50% 50%);transform:scale(.88) rotate(-8deg);filter:blur(13px)}58%{opacity:1}100%{opacity:1;clip-path:circle(50% at 50% 50%);transform:scale(1) rotate(0);filter:drop-shadow(0 0 32px #c466af65) drop-shadow(0 0 75px #7170d153)}}
+@keyframes logo-hold{50%{filter:drop-shadow(0 0 43px #d483c383) drop-shadow(0 0 100px #7775db69)}}
+@keyframes sheen-show{to{opacity:.55}}@keyframes sheen-pass{to{transform:translateX(100%) rotate(9deg)}}
+@keyframes light-one{20%{opacity:.16}70%{opacity:.26;transform:translate(25%,10%)}100%{opacity:.2;transform:translate(32%,4%)}}
+@keyframes light-two{20%{opacity:.1}70%{opacity:.24;transform:translate(-20%,-8%)}100%{opacity:.17;transform:translate(-28%,0)}}
+.brand-image{display:grid;place-items:center;width:68px;height:68px;flex:none;background:none;border:0;border-radius:50%;overflow:visible}
+.brand-image span{display:block;width:100%;height:100%;position:static;color:inherit}
+.brand-image img{display:block;width:100%;height:100%;object-fit:contain;position:static;max-width:none}
+.footer .brand-image{width:68px;height:68px}
+@media(max-width:700px){.intro-stage{width:100vw;height:100vw}.intro-logo,.intro-sheen{width:min(320px,78vw)}.brand-image{width:52px;height:52px}.footer .brand-image{width:58px;height:58px}}
 @media(prefers-reduced-motion:reduce){.site-intro{display:none!important}.intro-pending{overflow:auto}.intro-pending .header,.intro-pending main,.intro-pending footer{visibility:visible}}
 

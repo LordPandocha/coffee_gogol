@@ -8,8 +8,11 @@ if (document.documentElement.classList.contains('intro-pending') && intro) {
     intro.setAttribute('aria-hidden', 'true');
     intro.remove();
   };
-  window.setTimeout(() => document.documentElement.classList.add('intro-exiting'), 4650);
-  window.setTimeout(finishIntro, 5300);
+  const startExit = () => {
+    document.documentElement.classList.add('intro-exiting');
+    window.setTimeout(finishIntro, 520);
+  };
+  window.setTimeout(startExit, 3950);
 } else if (intro) {
   intro.remove();
 }
