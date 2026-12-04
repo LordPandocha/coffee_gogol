@@ -18,6 +18,10 @@
 .neon-guide{opacity:.12;filter:grayscale(1)}
 .neon-segment{opacity:0;animation:neon-letter 1.25s var(--delay) steps(1,end) forwards}
 .segment-1{clip-path:inset(0 84% 0 0);--delay:1.55s}.segment-2{clip-path:inset(0 65% 0 16%);--delay:1.68s}.segment-3{clip-path:inset(0 53% 0 35%);--delay:1.79s}.segment-4{clip-path:inset(0 36% 0 47%);--delay:1.91s}.segment-5{clip-path:inset(0 20% 0 64%);--delay:2.03s}.segment-6{clip-path:inset(0 0 0 80%);--delay:2.15s}
+.intro-neon .neon-charge{z-index:2;opacity:0;clip-path:inset(0 100% 0 0);animation:charge-trace 1.45s 1.48s cubic-bezier(.24,.56,.25,1) both}
+.neon-charge img{filter:brightness(0) invert(1) drop-shadow(0 0 5px #fff) drop-shadow(0 0 19px #ffd69a) drop-shadow(0 0 38px #f7a43c)}
+.neon-spark{position:absolute;z-index:3;top:50%;left:0;width:8px;height:8px;border-radius:50%;background:#fffaf0;opacity:0;box-shadow:0 0 7px 3px #fff,0 0 22px 10px #ffc47e,0 0 58px 18px #ee9b40;animation:spark-travel 1.18s 1.53s cubic-bezier(.24,.56,.25,1) both}
+.neon-spark::after{content:"";position:absolute;right:5px;top:3px;width:42px;height:2px;background:linear-gradient(90deg,transparent,#fff8);filter:blur(1px)}
 .intro-logo{position:relative;z-index:5;width:min(430px,76vw);aspect-ratio:1;display:grid;place-items:center;opacity:0;clip-path:circle(0 at 50% 50%);transform:scale(.88) rotate(-8deg);filter:drop-shadow(0 0 0 transparent);animation:logo-reveal 1.55s 3.55s cubic-bezier(.2,.72,.16,1) forwards,logo-hold 1.5s 5.1s ease-in-out infinite}
 .intro-logo img{display:block;width:100%;height:100%;object-fit:contain}
 .intro-sheen{position:absolute;z-index:6;top:50%;left:50%;width:min(430px,76vw);aspect-ratio:1;border-radius:50%;pointer-events:none;overflow:hidden;transform:translate(-50%,-50%);opacity:0;animation:sheen-show .1s 4.9s forwards}
@@ -33,6 +37,7 @@
 @keyframes bean-five{0%{opacity:0;transform:translate(12vw,-105vh) rotate(-440deg) scale(.2)}45%{opacity:1}74%{transform:translate(-4px,15px) rotate(22deg) scale(1.08)}88%{transform:translate(0,-7px) rotate(-3deg)}100%{opacity:1;transform:translate(0,0) rotate(10deg)}}
 @keyframes beans-out{to{opacity:0;filter:blur(10px);transform:scale(1.12)}}
 @keyframes neon-letter{0%,13%,31%{opacity:0}7%,20%,38%{opacity:.3}47%{opacity:.76}54%{opacity:.43}62%,100%{opacity:1}}
+@keyframes charge-trace{0%{opacity:0;clip-path:inset(0 100% 0 0)}12%{opacity:1}72%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:0;clip-path:inset(0 0 0 0)}}@keyframes spark-travel{0%{opacity:0;left:2%}8%{opacity:1}48%{top:43%}75%{top:57%}88%{opacity:1}100%{opacity:0;left:97%;top:50%}}
 @keyframes neon-hold{0%{opacity:1}45%{opacity:1;filter:brightness(1.17)}100%{opacity:0;transform:scale(1.06);filter:blur(8px)}}
 @keyframes logo-reveal{0%{opacity:0;clip-path:circle(0 at 50% 50%);transform:scale(.88) rotate(-8deg);filter:blur(13px)}58%{opacity:1}100%{opacity:1;clip-path:circle(50% at 50% 50%);transform:scale(1) rotate(0);filter:drop-shadow(0 0 32px #e9af6865) drop-shadow(0 0 75px #b7763453)}}
 @keyframes logo-hold{50%{filter:drop-shadow(0 0 43px #f0bf7883) drop-shadow(0 0 100px #c5864069)}}@keyframes sheen-show{to{opacity:.55}}@keyframes sheen-pass{to{transform:translateX(100%) rotate(9deg)}}
