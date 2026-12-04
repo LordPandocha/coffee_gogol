@@ -42,9 +42,15 @@ function renderMenu() {
   const query = search.value.trim().toLocaleLowerCase('ru');
   const visible = menuItems.filter(item => (category === 'all' || item.category === category) && (item.name.toLocaleLowerCase('ru').includes(query) || item.caption.toLocaleLowerCase('ru').includes(query)));
   grid.replaceChildren(...visible.map(item => {
-    const card = document.createElement('article');
+    const card = document.createElement('button');
     card.className = 'dish-card';
+    card.type = 'button';
+    card.setAttribute('aria-label', 'Подробнее: ' + item.name);
     card.innerHTML = '<div class="dish-visual tone-' + item.tone + '"><span class="dish-mark" aria-hidden="true">' + item.mark + '</span><span class="dish-visual-label">ГОГОЛЬ / МЕНЮ</span></div><div class="dish-info"><span>' + (item.category === 'coffee' ? 'КОФЕ' : item.category === 'other' ? 'НАПИТКИ' : 'К КОФЕ') + '</span><h3>' + item.name + '</h3><p>' + item.caption + '</p></div>';
+    card.addEventListener('click', () => {
+      document.getElementById('dish-detail').innerHTML = '<div class="dish-visual tone-' + item.tone + '"><span class="dish-mark">' + item.mark + '</span></div><div class="dish-info"><h3>' + item.name + '</h3><p>' + item.caption + '</p><small>Позиция для примера · наличие и цену уточняй в Instagram</small></div>';
+      document.getElementById('dish-dialog').showModal();
+    });
     return card;
   }));
   empty.hidden = visible.length > 0;
@@ -60,4 +66,7 @@ document.querySelectorAll('.filter').forEach(button => button.addEventListener('
 }));
 search.addEventListener('input', renderMenu);
 renderMenu();
+const dishDialog = document.getElementById('dish-dialog');
+document.querySelector('.dish-close')?.addEventListener('click', () => dishDialog.close());
+dishDialog?.addEventListener('click', event => { if (event.target === dishDialog) dishDialog.close(); });
 
