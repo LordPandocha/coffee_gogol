@@ -25,6 +25,11 @@
   const clamp = value => Math.max(0, Math.min(1, value));
   const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
   const mix = (a, b, t) => a + (b - a) * t;
+  // Restore the original two layers of coffee-gold light, with a slow breathing peak.
+  function logoGlow(time, strength) {
+    const pulse = Math.sin(Math.PI * Math.max(0, time) / 1300) ** 2;
+    return `drop-shadow(0 0 ${mix(32, 43, pulse)}px rgba(233,175,104,${mix(.4, .51, pulse) * strength})) drop-shadow(0 0 ${mix(75, 100, pulse)}px rgba(183,118,52,${mix(.32, .41, pulse) * strength}))`;
+  }
 
   function finish() {
     if (done) return;
@@ -176,7 +181,7 @@
     logoVisual.style.transform = 'rotate(0deg)';
     if (time < flightAt) {
       logo.style.transform = `translate(${logoX}px, ${logoY}px) scale(${mix(.96, 1, reveal)}) rotate(${mix(-5, 0, reveal)}deg)`;
-      logo.style.filter = `drop-shadow(0 0 ${22 * reveal}px #e9af6850)`;
+      logo.style.filter = logoGlow(time - revealAt, reveal);
       return;
     }
     if (!flying) {
@@ -187,11 +192,11 @@
     const eased = 1 - (1 - progress) ** 5;
     // Spin around the badge centre, independently of its precisely measured flight box.
     // Cubic ease-out completes a full turn with zero terminal angular velocity.
-    logoVisual.style.transform = `rotate(${360 * (1 - (1 - progress) ** 3)}deg)`;
+    logoVisual.style.transform = `rotate(${-360 * (1 - (1 - progress) ** 3)}deg)`;
     const x = mix(logoX, target.x, eased);
     const y = mix(logoY, target.y, eased) - Math.sin(Math.PI * eased) * Math.min(45, geometry.height * .05);
     logo.style.transform = `translate(${x}px, ${y}px) scale(${mix(1, target.width / logoSize, eased)}, ${mix(1, target.height / logoSize, eased)})`;
-    logo.style.filter = `drop-shadow(0 0 ${22 * (1 - eased)}px rgba(233,175,104,${.32 * (1 - eased)}))`;
+    logo.style.filter = logoGlow(time - revealAt, 1 - smooth(progress));
     intro.style.setProperty('--curtain', String(1 - smooth(progress / .7)));
     intro.style.setProperty('--warmth', String(1 - smooth(progress / .7)));
     skip.style.opacity = String(1 - smooth(progress / .4));
