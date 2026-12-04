@@ -4,6 +4,30 @@
   const nativeFrame = window.requestAnimationFrame.bind(window);
   const queue = new Map();
   let id = 0;
+  let time = 0;
+  const animations = new Map();
+  const animate = Element.prototype.animate;
+  Element.prototype.animate = function (frames, options) {
+    const animation = animate.call(this, frames, options);
+    animation.pause();
+    animation.currentTime = 0;
+    animations.set(animation, time);
+    return animation;
+  };
+  function advance(t) {
+    time = t;
+    const callbacks = [...queue.values()];
+    queue.clear();
+    callbacks.forEach(callback => callback(t));
+    for (const [animation, start] of animations) {
+      const end = animation.effect.getComputedTiming().endTime;
+      animation.currentTime = Math.min(t - start, end);
+      if (t - start >= end) {
+        animations.delete(animation);
+        animation.onfinish?.();
+      }
+    }
+  }
   window.requestAnimationFrame = callback => { queue.set(++id, callback); return id; };
   window.cancelAnimationFrame = key => queue.delete(key);
   const mediaQueries = [];
@@ -39,8 +63,7 @@
       button.onclick = () => {
         let before;
         for (let t=targetTime+16; t<=targetTime+4000; t+=16) {
-          const callbacks = [...queue.values()]; queue.clear();
-          callbacks.forEach(callback=>callback(t));
+          advance(t);
           const state=snapshot(t);
           if (!state.intro && before?.intro) {
             state.finalGap = Object.fromEntries(['x','y','width','height'].map(key=>[key,before.logo[key]-state.header[key]]));
@@ -71,8 +94,7 @@
       for(let t=0;t<targetTime;t+=1000/60) times.add(Math.round(t*1000)/1000);
       for(let t=1000;t<=2250;t+=250) if(t<=targetTime) times.add(t);
       [...times].sort((a,b)=>a-b).forEach(t => {
-        const callbacks = [...queue.values()]; queue.clear();
-        callbacks.forEach(callback=>callback(t));
+        advance(t);
         samples.push(snapshot(t));
       });
       const last = samples.at(-1);

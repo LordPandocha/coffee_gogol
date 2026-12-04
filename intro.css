@@ -19,9 +19,8 @@ body { min-width: min(320px, 100%); }
 .intro-logo-visual { position: relative; width: 100%; height: 100%; transform-origin: center; will-change: transform; }
 .intro-logo-halo { position: absolute; inset: -24%; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, transparent 20%, #dda56348 32%, #c28b4d24 44%, #bd82480a 58%, transparent 70%); opacity: 0; }
 .intro-logo-sheen { position: absolute; inset: 12%; border-radius: 50%; overflow: hidden; pointer-events: none; }
-.intro-logo-sheen-band, .intro-logo-sheen-soft { position: absolute; inset: -50%; opacity: 0; pointer-events: none; }
+.intro-logo-sheen-band { position: absolute; inset: -50%; opacity: 0; pointer-events: none; }
 .intro-logo-sheen-band { background: linear-gradient(115deg, transparent 30%, #b8c5d22e 40%, #e6edf7a6 46%, #ffffffdd 49%, #eef4ffc2 52%, #b1bdcf47 59%, transparent 69%); }
-.intro-logo-sheen-soft { background: linear-gradient(115deg, transparent 30%, #72839c47 43%, #dbe5f29e 51%, #ffffff80 56%, transparent 69%); }
 .intro-skip { position: absolute; bottom: max(25px, env(safe-area-inset-bottom)); right: max(24px, env(safe-area-inset-right)); color: #cabbab; background: #20191380; border: 1px solid #e5c4a12b; border-radius: 100px; padding: 12px 17px; font-size: 11px; }
 .intro-skip span { margin-left: 12px; color: #dfab79; }
 .intro-skip:hover { color: #fff0d6; border-color: #e5c4a166; }
@@ -34,6 +33,8 @@ body { min-width: min(320px, 100%); }
 @media (max-width: 700px), (pointer: coarse) {
   .intro-bean { filter: none; }
   .neon-letter { filter: drop-shadow(0 0 7px #e9aa6380); }
+  .hero-photo, .hero-orbit, .bean-art { animation: none; }
+  .hero-orbit { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .intro-pending .header-inner, .intro-pending .hero-orbit, .intro-pending .button-ghost { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 .brand-image { display: grid; place-items: center; width: 68px; height: 68px; flex: none; background: none; border: 0; border-radius: 50%; overflow: visible; }

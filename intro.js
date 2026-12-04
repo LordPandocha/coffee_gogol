@@ -8,12 +8,12 @@
   const logoVisual = intro.querySelector('.intro-logo-visual');
   const halo = intro.querySelector('.intro-logo-halo');
   const sheen = intro.querySelector('.intro-logo-sheen-band');
-  const sheenSoft = intro.querySelector('.intro-logo-sheen-soft');
   const backdrop = intro.querySelector('.intro-backdrop');
   const light = intro.querySelector('.intro-light');
   const header = document.querySelector('.header .brand-image img');
   const svg = intro.querySelector('.neon-art');
   const word = intro.querySelector('.intro-neon');
+  const beanLayer = intro.querySelector('.intro-beans');
   const skip = intro.querySelector('.intro-skip');
   const letters = [...intro.querySelectorAll('.neon-letter')];
   const page = [...document.querySelectorAll('body > .skip-link, body > header, body > main, body > footer')];
@@ -24,23 +24,19 @@
   let elapsed = 0;
   let geometry;
   let dirty = true;
-  let revealAt = null;
-  let flying = false;
+  const animations = [];
+  let logoAnimation;
+  let phase;
+  let flightFrames;
   let readinessTimer;
   const clamp = value => Math.max(0, Math.min(1, value));
   const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
   const mix = (a, b, t) => a + (b - a) * t;
-  // A prepainted radial light replaces large, rerasterized drop-shadow filters.
-  function logoGlow(time, strength) {
-    const pulse = Math.sin(Math.PI * Math.max(0, time) / 1300) ** 2;
-    halo.style.opacity = String(mix(.65, 1, pulse) * strength);
-    halo.style.transform = `scale(${mix(.95, 1.06, pulse)})`;
-  }
-
   function finish() {
     if (done) return;
     done = true;
     cancelAnimationFrame(frame);
+    animations.forEach(animation => animation.cancel());
     clearTimeout(readinessTimer);
     clearTimeout(window.introFallbackTimer);
     const restoreFocus = intro.contains(document.activeElement);
@@ -55,12 +51,17 @@
     intro.remove();
     if (restoreFocus) header?.closest('a')?.focus({ preventScroll: true });
   }
-  function invalidate() { dirty = true; }
+  function invalidate() {
+    dirty = true;
+    if (!phase) return;
+    measure();
+    logoAnimation.effect.setKeyframes(phase === 'flight' ? flightFrames : revealFrames());
+  }
   function visibility() { previous = null; }
   function onKey(event) { if (event.key === 'Escape') finish(); }
   function onMotion(event) { if (event.matches) finish(); }
 
-  if (!root.classList.contains('intro-pending') || motion.matches || !header) {
+  if (!root.classList.contains('intro-pending') || motion.matches || !header || !logo.animate) {
     finish();
     return;
   }
@@ -89,7 +90,7 @@
     image.src = 'assets/coffee-bean.webp';
     const contact = document.createElement('span');
     contact.className = 'intro-contact';
-    intro.querySelector('.intro-beans').append(image, contact);
+    beanLayer.append(image, contact);
     return { ...settings[index], image, contact, letter, impact: 1000 + index * 250 };
   });
 
@@ -116,7 +117,6 @@
   }
   function measure() {
     const bounds = intro.getBoundingClientRect();
-    const matrix = svg.getScreenCTM();
     const size = Math.min(82, Math.max(52, bounds.width * .12));
     // offsetWidth rounds fractional mobile sizes and leaves a subpixel docking jump.
     const logoSize = parseFloat(getComputedStyle(logo).width);
@@ -126,18 +126,22 @@
       logoSize, logoX: (bounds.width - logoSize) / 2, logoY: bounds.height * .45 - logoSize / 2,
       target: { x: target.left - bounds.left, y: target.top - bounds.top, width: target.width, height: target.height },
     };
-    beans.forEach(bean => {
-      const anchor = svg.createSVGPoint();
-      anchor.x = Number(bean.letter.dataset.hitX);
-      anchor.y = Number(bean.letter.dataset.hitY);
-      const point = anchor.matrixTransform(matrix);
-      bean.hit = { x: point.x - bounds.left, y: point.y - bounds.top };
-      bean.center = { x: bean.hit.x - bean.bottom.x * size, y: bean.hit.y - bean.bottom.y * size };
-      bean.gone = false;
-      bean.image.style.width = `${size}px`;
-      bean.image.style.height = `${size * bean.image.naturalHeight / bean.image.naturalWidth}px`;
-      bean.contact.style.transform = `translate(${bean.hit.x - 15}px, ${bean.hit.y - 4}px)`;
-    });
+    if (!phase) {
+      const matrix = svg.getScreenCTM();
+      beans.forEach(bean => {
+        const anchor = svg.createSVGPoint();
+        anchor.x = Number(bean.letter.dataset.hitX);
+        anchor.y = Number(bean.letter.dataset.hitY);
+        const point = anchor.matrixTransform(matrix);
+        bean.hit = { x: point.x - bounds.left, y: point.y - bounds.top };
+        bean.center = { x: bean.hit.x - bean.bottom.x * size, y: bean.hit.y - bean.bottom.y * size };
+        bean.gone = false;
+        bean.image.style.width = `${size}px`;
+        bean.image.style.height = `${size * bean.image.naturalHeight / bean.image.naturalWidth}px`;
+        bean.contact.style.transform = `translate(${bean.hit.x - 15}px, ${bean.hit.y - 4}px)`;
+      });
+    }
+    flightFrames = buildFlightFrames();
     dirty = false;
   }
   function renderBeans(time) {
@@ -171,48 +175,67 @@
     });
     return allGone;
   }
+  function play(element, frames, options) {
+    const animation = element.animate(frames, { fill: 'both', ...options });
+    animations.push(animation);
+    return animation;
+  }
+  function revealFrames() {
+    const { logoX, logoY } = geometry;
+    return [
+      { opacity: 0, transform: `translate(${logoX}px, ${logoY}px) scale(.96) rotate(-5deg)` },
+      { opacity: 1, transform: `translate(${logoX}px, ${logoY}px) scale(1) rotate(0deg)` },
+    ];
+  }
+  function buildFlightFrames() {
+    const { logoX, logoY, logoSize, target, height } = geometry;
+    return Array.from({ length: 19 }, (_, index) => {
+      const t = 1 - (1 - index / 18) ** 5;
+      const x = mix(logoX, target.x, t);
+      const y = mix(logoY, target.y, t) - Math.sin(Math.PI * t) * Math.min(45, height * .05);
+      return { opacity: 1, transform: `translate(${x}px, ${y}px) scale(${mix(1, target.width / logoSize, t)}, ${mix(1, target.height / logoSize, t)})` };
+    });
+  }
+  function fly() {
+    if (done || phase !== 'reveal') return;
+    phase = 'flight';
+    sheen.parentElement.hidden = true;
+    word.hidden = true;
+    root.classList.add('intro-docking');
+    logoAnimation = play(logo, flightFrames, { duration: 900 });
+    play(logoVisual, [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-360deg)' }],
+      { duration: 900, easing: 'cubic-bezier(.33,1,.68,1)' });
+    [backdrop, light, halo, skip].forEach(element => {
+      play(element, [{ opacity: 1 }, { opacity: 0 }], { duration: 690, easing: 'ease-in-out' });
+    });
+    logoAnimation.onfinish = finish;
+  }
+  function revealLogo() {
+    phase = 'reveal';
+    beanLayer.hidden = true;
+    const delay = 120;
+    const duration = 620;
+    logoAnimation = play(logo, revealFrames(), { delay, duration, easing: 'ease-in-out' });
+    play(word, [{ opacity: 1 }, { opacity: 0 }], { delay, duration, easing: 'ease-in-out' });
+    play(halo, [{ opacity: .65, transform: 'scale(.95)' }, { opacity: 1, transform: 'scale(1.06)' }],
+      { delay, duration: 800, easing: 'ease-out' });
+    play(sheen, [
+      { opacity: 0, transform: 'translateX(-75%) rotate(9deg)' },
+      { opacity: .72, transform: 'translateX(0%) rotate(9deg)' },
+      { opacity: 0, transform: 'translateX(75%) rotate(9deg)' },
+    ], { delay: delay + 120, duration: 960 });
+    play(logoVisual, [{ opacity: 1 }, { opacity: 1 }], { duration: delay + 1120 }).onfinish = fly;
+  }
   function render(time) {
     if (dirty) measure();
-    if (revealAt === null && renderBeans(time)) revealAt = time + 120;
-    light.style.opacity = String(.35 + .65 * smooth((time - 1000) / 1600));
-    if (revealAt === null) return;
-    const reveal = smooth((time - revealAt) / 620);
-    word.style.opacity = String(1 - reveal);
-    logo.style.opacity = String(reveal);
-    const flightAt = revealAt + 1120;
-    // The original diagonal pass, now with layered silver/pearl reflections.
-    // Write only to the two small moving layers, not inherited CSS variables.
-    const silver = clamp((time - revealAt - 160) / 1080);
-    sheen.style.transform = `translateX(${mix(-75, 75, silver)}%) rotate(9deg)`;
-    sheen.style.opacity = String(.72 * Math.sin(Math.PI * silver));
-    sheenSoft.style.transform = `translateX(${mix(65, -65, silver)}%) rotate(-12deg)`;
-    sheenSoft.style.opacity = String(.32 * Math.sin(Math.PI * silver));
-    const progress = clamp((time - flightAt) / 900);
-    const { logoX, logoY, logoSize, target } = geometry;
-    logoVisual.style.transform = 'rotate(0deg)';
-    if (time < flightAt) {
-      logo.style.transform = `translate(${logoX}px, ${logoY}px) scale(${mix(.96, 1, reveal)}) rotate(${mix(-5, 0, reveal)}deg)`;
-      logoGlow(time - revealAt, reveal);
-      return;
+    if (time >= 300 && !root.classList.contains('intro-exiting')) {
+      // Start loading/painting the page while the beans are still moving.
+      root.classList.add('intro-exiting');
     }
-    if (!flying) {
-      flying = true;
-      root.classList.add('intro-exiting', 'intro-docking');
+    if (time <= 2600 || light.style.opacity !== '1') {
+      light.style.opacity = String(.35 + .65 * smooth((time - 1000) / 1600));
     }
-    // Quintic ease-out gives zero terminal velocity and acceleration.
-    const eased = 1 - (1 - progress) ** 5;
-    // Spin around the badge centre, independently of its precisely measured flight box.
-    // Cubic ease-out completes a full turn with zero terminal angular velocity.
-    logoVisual.style.transform = `rotate(${-360 * (1 - (1 - progress) ** 3)}deg)`;
-    const x = mix(logoX, target.x, eased);
-    const y = mix(logoY, target.y, eased) - Math.sin(Math.PI * eased) * Math.min(45, geometry.height * .05);
-    logo.style.transform = `translate(${x}px, ${y}px) scale(${mix(1, target.width / logoSize, eased)}, ${mix(1, target.height / logoSize, eased)})`;
-    logoGlow(time - revealAt, 1 - smooth(progress));
-    backdrop.style.opacity = String(1 - smooth(progress / .7));
-    light.style.opacity = String(1 - smooth(progress / .7));
-    skip.style.opacity = String(1 - smooth(progress / .4));
-    // Identical source image, no opacity transition during the handoff.
-    if (progress === 1) finish();
+    if (renderBeans(time)) revealLogo();
   }
   function tick(now) {
     if (done) return;
@@ -222,7 +245,7 @@
       previous = now;
       try { render(elapsed); } catch { finish(); }
     } else previous = null;
-    if (!done) frame = requestAnimationFrame(tick);
+    if (!done && !phase) frame = requestAnimationFrame(tick);
   }
   readinessTimer = setTimeout(finish, 4500);
   function readyImage(image) {
