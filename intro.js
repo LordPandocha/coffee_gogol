@@ -5,6 +5,7 @@
   if (!intro) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const logo = intro.querySelector('.intro-logo');
+  const logoVisual = intro.querySelector('.intro-logo-visual');
   const header = document.querySelector('.header .brand-image img');
   const svg = intro.querySelector('.neon-art');
   const word = intro.querySelector('.intro-neon');
@@ -166,8 +167,13 @@
     word.style.opacity = String(1 - reveal);
     logo.style.opacity = String(reveal);
     const flightAt = revealAt + 880;
+    // One warm reflection crosses the round badge as it appears, then fades away.
+    const sheen = clamp((time - revealAt - 180) / 850);
+    logo.style.setProperty('--sheen-x', `${mix(-160, 160, sheen)}%`);
+    logo.style.setProperty('--sheen-opacity', String(.56 * Math.sin(Math.PI * sheen)));
     const progress = clamp((time - flightAt) / 900);
     const { logoX, logoY, logoSize, target } = geometry;
+    logoVisual.style.transform = 'rotate(0deg)';
     if (time < flightAt) {
       logo.style.transform = `translate(${logoX}px, ${logoY}px) scale(${mix(.96, 1, reveal)}) rotate(${mix(-5, 0, reveal)}deg)`;
       logo.style.filter = `drop-shadow(0 0 ${22 * reveal}px #e9af6850)`;
@@ -179,9 +185,12 @@
     }
     // Quintic ease-out gives zero terminal velocity and acceleration.
     const eased = 1 - (1 - progress) ** 5;
+    // Spin around the badge centre, independently of its precisely measured flight box.
+    // Cubic ease-out completes a full turn with zero terminal angular velocity.
+    logoVisual.style.transform = `rotate(${360 * (1 - (1 - progress) ** 3)}deg)`;
     const x = mix(logoX, target.x, eased);
     const y = mix(logoY, target.y, eased) - Math.sin(Math.PI * eased) * Math.min(45, geometry.height * .05);
-    logo.style.transform = `translate(${x}px, ${y}px) scale(${mix(1, target.width / logoSize, eased)}, ${mix(1, target.height / logoSize, eased)}) rotate(${-10 * Math.sin(Math.PI * eased)}deg)`;
+    logo.style.transform = `translate(${x}px, ${y}px) scale(${mix(1, target.width / logoSize, eased)}, ${mix(1, target.height / logoSize, eased)})`;
     logo.style.filter = `drop-shadow(0 0 ${22 * (1 - eased)}px rgba(233,175,104,${.32 * (1 - eased)}))`;
     intro.style.setProperty('--curtain', String(1 - smooth(progress / .7)));
     intro.style.setProperty('--warmth', String(1 - smooth(progress / .7)));

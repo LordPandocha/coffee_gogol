@@ -12,7 +12,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   window.introFallbackTimer = setTimeout(() => document.documentElement.classList.remove('intro-pending', 'intro-exiting', 'intro-docking'), 10000);
 }
 </script>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="menu.css"><link rel="stylesheet" href="intro.css?v=10"><script src="intro.js?v=1" defer></script><script src="app.js?v=7" defer></script>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="menu.css"><link rel="stylesheet" href="intro.css?v=11"><script src="intro.js?v=2" defer></script><script src="app.js?v=7" defer></script>
 </head><body>
 <div class="site-intro" id="site-intro" role="region" aria-label="Заставка кофейни Гоголь">
   <div class="intro-light" aria-hidden="true"></div>
@@ -38,7 +38,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     </svg>
   </div>
   <div class="intro-beans" aria-hidden="true"></div>
-  <div class="intro-logo" aria-hidden="true"><img src="assets/gogol-logo-clean.webp" alt="" width="1024" height="1024" fetchpriority="high"></div>
+  <div class="intro-logo" aria-hidden="true"><div class="intro-logo-visual"><img src="assets/gogol-logo-clean.webp" alt="" width="1024" height="1024" fetchpriority="high"><span class="intro-logo-sheen"></span></div></div>
   <button class="intro-skip" type="button">Пропустить заставку <span aria-hidden="true">↗</span></button>
 </div>
 <a class="skip-link" href="#main">Перейти к содержимому</a>
