@@ -12,7 +12,7 @@ if (document.documentElement.classList.contains('intro-pending') && intro) {
     document.documentElement.classList.add('intro-exiting');
     window.setTimeout(finishIntro, 520);
   };
-  window.setTimeout(startExit, 3950);
+  window.setTimeout(startExit, 6300);
 } else if (intro) {
   intro.remove();
 }
