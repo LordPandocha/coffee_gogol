@@ -1,7 +1,11 @@
 const intro = document.getElementById('site-intro');
 if (document.documentElement.classList.contains('intro-pending') && intro) {
   intro.setAttribute('aria-hidden', 'false');
+  const introLogo = intro.querySelector('.intro-logo');
+  let introFinished = false;
   const finishIntro = () => {
+    if (introFinished) return;
+    introFinished = true;
     if (!document.documentElement.classList.contains('intro-pending')) return;
     document.documentElement.classList.remove('intro-pending');
     document.documentElement.classList.remove('intro-exiting');
@@ -10,9 +14,41 @@ if (document.documentElement.classList.contains('intro-pending') && intro) {
   };
   const startExit = () => {
     document.documentElement.classList.add('intro-exiting');
-    window.setTimeout(finishIntro, 520);
+    intro.classList.add('is-leaving');
+    window.setTimeout(finishIntro, 760);
   };
-  window.setTimeout(startExit, 6300);
+  const flyLogoToHeader = () => {
+    if (!document.documentElement.classList.contains('intro-pending') || !introLogo) return startExit();
+    const headerLogo = document.querySelector('.header .brand-image');
+    const headerImage = headerLogo?.querySelector('img');
+    if (!headerLogo || !headerImage || !introLogo.animate) return startExit();
+
+    const from = introLogo.getBoundingClientRect();
+    const to = headerLogo.getBoundingClientRect();
+    const flyer = introLogo.cloneNode(true);
+    flyer.classList.add('intro-logo-flight');
+    Object.assign(flyer.style, {
+      position: 'fixed', left: `${from.left}px`, top: `${from.top}px`,
+      width: `${from.width}px`, height: `${from.height}px`, margin: '0',
+      opacity: '1', clipPath: 'none', animation: 'none', transform: 'none',
+      filter: 'drop-shadow(0 0 32px #e9af6865) drop-shadow(0 0 75px #b7763453)',
+      zIndex: '1002', pointerEvents: 'none',
+    });
+    intro.append(flyer);
+    introLogo.style.opacity = '0';
+    headerImage.style.opacity = '0';
+    document.documentElement.classList.add('intro-exiting');
+
+    const flight = flyer.animate([
+      { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px`, transform: 'rotate(0deg)' },
+      { left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${to.height}px`, transform: 'rotate(360deg)' },
+    ], { duration: 1320, easing: 'cubic-bezier(.22,.78,.2,1)', fill: 'forwards' });
+    flight.finished.then(() => {
+      headerImage.style.opacity = '';
+      startExit();
+    }).catch(startExit);
+  };
+  window.setTimeout(flyLogoToHeader, 5650);
 } else if (intro) {
   intro.remove();
 }
@@ -87,4 +123,3 @@ renderMenu();
 const dishDialog = document.getElementById('dish-dialog');
 document.querySelector('.dish-close')?.addEventListener('click', () => dishDialog.close());
 dishDialog?.addEventListener('click', event => { if (event.target === dishDialog) dishDialog.close(); });
-
