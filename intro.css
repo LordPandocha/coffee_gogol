@@ -1,27 +1,17 @@
 .site-intro{display:none}
 .intro-pending{overflow:hidden}
-.intro-pending .site-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#30241c 0%,#1d1918 57%,#111315 100%);opacity:1;isolation:isolate}
+.intro-pending .site-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#2b211b 0%,#1b1918 58%,#111315 100%);opacity:1;isolation:isolate}
 .intro-stage{position:relative;width:min(620px,100vw);height:min(620px,100vw);display:grid;place-items:center}
 .intro-light{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(75px);pointer-events:none;opacity:0}
 .intro-light-one{background:#b97b3d66;left:-32%;top:-27%;animation:light-one 6.3s ease-in-out both}
 .intro-light-two{background:#8d59354d;right:-32%;bottom:-27%;animation:light-two 6.3s ease-in-out both}
-.intro-beans{position:absolute;inset:0;z-index:3;pointer-events:none;animation:beans-out .55s 2.45s ease-in forwards}
-.bean{position:absolute;display:block;width:clamp(72px,13vw,132px);height:auto;opacity:0;filter:drop-shadow(0 16px 15px #0009) drop-shadow(0 0 16px #c2755440);will-change:transform,opacity}
-.bean-one{left:40%;top:48%;animation:bean-one 1.45s .08s cubic-bezier(.18,.65,.26,1) both}
-.bean-two{left:16%;top:35%;width:clamp(58px,10vw,110px);animation:bean-two 1.5s .25s cubic-bezier(.18,.65,.26,1) both}
-.bean-three{right:12%;top:44%;width:clamp(57px,9vw,100px);animation:bean-three 1.55s .39s cubic-bezier(.18,.65,.26,1) both}
-.bean-four{left:30%;bottom:16%;width:clamp(48px,8vw,82px);animation:bean-four 1.6s .5s cubic-bezier(.18,.65,.26,1) both}
-.bean-five{right:25%;bottom:18%;width:clamp(42px,7vw,72px);animation:bean-five 1.55s .62s cubic-bezier(.18,.65,.26,1) both}
-.intro-neon{position:absolute;z-index:4;width:min(550px,89vw);height:min(110px,18vw);opacity:1;animation:neon-hold .9s 2.85s ease-in-out forwards}
-.intro-neon>span{position:absolute;inset:0;display:block;overflow:hidden}
-.intro-neon img{position:absolute;display:block;width:131%;height:auto;max-width:none;left:-16.5%;top:-59%;filter:brightness(0) saturate(100%) invert(83%) sepia(48%) saturate(696%) hue-rotate(326deg) brightness(105%) contrast(103%) drop-shadow(0 0 4px #ffe2a8) drop-shadow(0 0 13px #f2a94c) drop-shadow(0 0 32px #c97724)}
-.neon-guide{opacity:.12;filter:grayscale(1)}
-.neon-segment{opacity:0;animation:neon-letter 1.25s var(--delay) steps(1,end) forwards}
-.segment-1{clip-path:inset(0 84% 0 0);--delay:1.55s}.segment-2{clip-path:inset(0 65% 0 16%);--delay:1.68s}.segment-3{clip-path:inset(0 53% 0 35%);--delay:1.79s}.segment-4{clip-path:inset(0 36% 0 47%);--delay:1.91s}.segment-5{clip-path:inset(0 20% 0 64%);--delay:2.03s}.segment-6{clip-path:inset(0 0 0 80%);--delay:2.15s}
-.intro-neon .neon-charge{z-index:2;opacity:0;clip-path:inset(0 100% 0 0);animation:charge-trace 1.45s 1.48s cubic-bezier(.24,.56,.25,1) both}
-.neon-charge img{filter:brightness(0) invert(1) drop-shadow(0 0 5px #fff) drop-shadow(0 0 19px #ffd69a) drop-shadow(0 0 38px #f7a43c)}
-.neon-spark{position:absolute;z-index:3;top:50%;left:0;width:8px;height:8px;border-radius:50%;background:#fffaf0;opacity:0;box-shadow:0 0 7px 3px #fff,0 0 22px 10px #ffc47e,0 0 58px 18px #ee9b40;animation:spark-travel 1.18s 1.53s cubic-bezier(.24,.56,.25,1) both}
-.neon-spark::after{content:"";position:absolute;right:5px;top:3px;width:42px;height:2px;background:linear-gradient(90deg,transparent,#fff8);filter:blur(1px)}
+.intro-beans{position:absolute;inset:0;z-index:3;pointer-events:none;animation:beans-out .5s 2.15s ease-in forwards}
+.bean-one{position:absolute;display:block;width:clamp(170px,29vw,250px);height:auto;left:50%;top:48%;opacity:0;transform-origin:center;filter:drop-shadow(0 26px 26px #000b) drop-shadow(0 0 15px #e4a36a4a);animation:bean-land 1.65s .1s cubic-bezier(.2,.68,.26,1) both}
+.bean-shadow{position:absolute;left:50%;top:75%;width:180px;height:38px;border-radius:50%;background:#0009;filter:blur(19px);transform:translateX(-50%) scale(.3);opacity:0;animation:shadow-land 1.55s .15s ease-out both}
+.intro-neon{position:absolute;z-index:4;width:min(550px,89vw);height:min(110px,18vw);opacity:1;animation:neon-out .7s 3.15s ease-in forwards}
+.intro-neon img{position:absolute;display:block;width:131%;height:auto;max-width:none;left:-16.5%;top:-59%;pointer-events:none}
+.neon-halo{opacity:0;filter:brightness(0) saturate(100%) invert(83%) sepia(48%) saturate(696%) hue-rotate(326deg) brightness(105%) contrast(103%) blur(17px);animation:halo-ignite 1.5s 1.7s ease-out forwards,halo-breathe .8s 3.2s ease-in-out infinite}
+.neon-sign{opacity:0;filter:brightness(0) saturate(100%) invert(92%) sepia(21%) saturate(492%) hue-rotate(336deg) brightness(108%) contrast(102%) drop-shadow(0 0 4px #fff0d3) drop-shadow(0 0 12px #ffc47e) drop-shadow(0 0 30px #dc8f36);animation:sign-ignite 1.55s 1.75s linear forwards}
 .intro-logo{position:relative;z-index:5;width:min(430px,76vw);aspect-ratio:1;display:grid;place-items:center;opacity:0;clip-path:circle(0 at 50% 50%);transform:scale(.88) rotate(-8deg);filter:drop-shadow(0 0 0 transparent);animation:logo-reveal 1.55s 3.55s cubic-bezier(.2,.72,.16,1) forwards,logo-hold 1.5s 5.1s ease-in-out infinite}
 .intro-logo img{display:block;width:100%;height:100%;object-fit:contain}
 .intro-sheen{position:absolute;z-index:6;top:50%;left:50%;width:min(430px,76vw);aspect-ratio:1;border-radius:50%;pointer-events:none;overflow:hidden;transform:translate(-50%,-50%);opacity:0;animation:sheen-show .1s 4.9s forwards}
@@ -30,19 +20,17 @@
 .intro-exiting .header,.intro-exiting main,.intro-exiting footer{visibility:visible}
 .intro-pending.intro-exiting .site-intro{opacity:0;transition:opacity .48s ease}
 .intro-exiting .intro-logo,.intro-exiting .intro-sheen{opacity:0!important;animation:none!important}
-@keyframes bean-one{0%{opacity:0;transform:translate(-15vw,-100vh) rotate(-420deg) scale(.25)}43%{opacity:1}72%{transform:translate(0,20px) rotate(18deg) scale(1.09)}86%{transform:translate(0,-11px) rotate(-8deg) scale(.98)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
-@keyframes bean-two{0%{opacity:0;transform:translate(-20vw,-90vh) rotate(380deg) scale(.2)}45%{opacity:1}73%{transform:translate(9px,20px) rotate(-34deg) scale(1.08)}88%{transform:translate(0,-9px) rotate(-10deg)}100%{opacity:1;transform:translate(0,0) rotate(-19deg)}}
-@keyframes bean-three{0%{opacity:0;transform:translate(25vw,-105vh) rotate(-360deg) scale(.2)}45%{opacity:1}74%{transform:translate(-8px,19px) rotate(30deg) scale(1.09)}88%{transform:translate(0,-8px) rotate(8deg)}100%{opacity:1;transform:translate(0,0) rotate(21deg)}}
-@keyframes bean-four{0%{opacity:0;transform:translate(-12vw,-90vh) rotate(330deg) scale(.2)}45%{opacity:1}74%{transform:translate(5px,15px) rotate(-18deg) scale(1.08)}88%{transform:translate(0,-7px) rotate(3deg)}100%{opacity:1;transform:translate(0,0) rotate(-8deg)}}
-@keyframes bean-five{0%{opacity:0;transform:translate(12vw,-105vh) rotate(-440deg) scale(.2)}45%{opacity:1}74%{transform:translate(-4px,15px) rotate(22deg) scale(1.08)}88%{transform:translate(0,-7px) rotate(-3deg)}100%{opacity:1;transform:translate(0,0) rotate(10deg)}}
-@keyframes beans-out{to{opacity:0;filter:blur(10px);transform:scale(1.12)}}
-@keyframes neon-letter{0%,13%,31%{opacity:0}7%,20%,38%{opacity:.3}47%{opacity:.76}54%{opacity:.43}62%,100%{opacity:1}}
-@keyframes charge-trace{0%{opacity:0;clip-path:inset(0 100% 0 0)}12%{opacity:1}72%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:0;clip-path:inset(0 0 0 0)}}@keyframes spark-travel{0%{opacity:0;left:2%}8%{opacity:1}48%{top:43%}75%{top:57%}88%{opacity:1}100%{opacity:0;left:97%;top:50%}}
-@keyframes neon-hold{0%{opacity:1}45%{opacity:1;filter:brightness(1.17)}100%{opacity:0;transform:scale(1.06);filter:blur(8px)}}
+@keyframes bean-land{0%{opacity:0;transform:translate(-50%,-120vh) rotate(-430deg) scale(.25)}34%{opacity:1}68%{transform:translate(-50%,22px) rotate(22deg) scale(1.05)}82%{transform:translate(-50%,-13px) rotate(-9deg) scale(.97)}100%{opacity:1;transform:translate(-50%,0) rotate(0) scale(1)}}
+@keyframes shadow-land{0%{opacity:0;transform:translateX(-50%) scale(.25)}65%{opacity:.55;transform:translateX(-50%) scale(1.1)}100%{opacity:.5;transform:translateX(-50%) scale(1)}}
+@keyframes beans-out{to{opacity:0;filter:blur(8px);transform:scale(1.08)}}
+@keyframes sign-ignite{0%,9%,20%,32%,44%{opacity:0}5%,14%,27%,38%{opacity:.18}51%{opacity:.76}58%{opacity:.3}69%,100%{opacity:1}}
+@keyframes halo-ignite{0%,44%{opacity:0;transform:scale(.92)}57%{opacity:.2}75%{opacity:.58}100%{opacity:.72;transform:scale(1.04)}}
+@keyframes halo-breathe{50%{opacity:.5;filter:brightness(0) saturate(100%) invert(83%) sepia(48%) saturate(696%) hue-rotate(326deg) brightness(105%) contrast(103%) blur(22px)}}
+@keyframes neon-out{to{opacity:0;transform:scale(1.05);filter:blur(7px)}}
 @keyframes logo-reveal{0%{opacity:0;clip-path:circle(0 at 50% 50%);transform:scale(.88) rotate(-8deg);filter:blur(13px)}58%{opacity:1}100%{opacity:1;clip-path:circle(50% at 50% 50%);transform:scale(1) rotate(0);filter:drop-shadow(0 0 32px #e9af6865) drop-shadow(0 0 75px #b7763453)}}
 @keyframes logo-hold{50%{filter:drop-shadow(0 0 43px #f0bf7883) drop-shadow(0 0 100px #c5864069)}}@keyframes sheen-show{to{opacity:.55}}@keyframes sheen-pass{to{transform:translateX(100%) rotate(9deg)}}
 @keyframes light-one{20%{opacity:.16}70%{opacity:.26;transform:translate(25%,10%)}100%{opacity:.2;transform:translate(32%,4%)}}@keyframes light-two{20%{opacity:.1}70%{opacity:.24;transform:translate(-20%,-8%)}100%{opacity:.17;transform:translate(-28%,0)}}
 .brand-image{display:grid;place-items:center;width:68px;height:68px;flex:none;background:none;border:0;border-radius:50%;overflow:visible}.brand-image span{display:block;width:100%;height:100%;position:static;color:inherit}.brand-image img{display:block;width:100%;height:100%;object-fit:contain;position:static;max-width:none}.footer .brand-image{width:68px;height:68px}
-@media(max-width:700px){.intro-stage{width:100vw;height:100vw}.intro-logo,.intro-sheen{width:min(320px,78vw)}.intro-neon{width:89vw;height:18vw}.brand-image{width:52px;height:52px}.footer .brand-image{width:58px;height:58px}}
+@media(max-width:700px){.intro-stage{width:100vw;height:100vw}.intro-logo,.intro-sheen{width:min(320px,78vw)}.intro-neon{width:89vw;height:18vw}.bean-one{width:clamp(155px,40vw,215px)}.bean-shadow{width:140px}.brand-image{width:52px;height:52px}.footer .brand-image{width:58px;height:58px}}
 @media(prefers-reduced-motion:reduce){.site-intro{display:none!important}.intro-pending{overflow:auto}.intro-pending .header,.intro-pending main,.intro-pending footer{visibility:visible}}
 
