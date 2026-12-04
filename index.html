@@ -5,32 +5,41 @@
 <title>Гоголь — кофейня</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending')</script>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="menu.css"><link rel="stylesheet" href="intro.css?v=9"><script src="app.js?v=6" defer></script>
+<script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('intro-pending');
+  // Fail open if a script or critical asset cannot load.
+  window.introFallbackTimer = setTimeout(() => document.documentElement.classList.remove('intro-pending', 'intro-exiting', 'intro-docking'), 10000);
+}
+</script>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="menu.css"><link rel="stylesheet" href="intro.css?v=10"><script src="intro.js?v=1" defer></script><script src="app.js?v=7" defer></script>
 </head><body>
-<div class="site-intro" id="site-intro" role="dialog" aria-modal="true" aria-label="Заставка кофейни Гоголь" aria-hidden="true">
-  <div class="intro-stage" aria-hidden="true">
-    <div class="intro-light intro-light-one"></div><div class="intro-light intro-light-two"></div>
-    <div class="intro-beans">
-      <img class="bean bean-one" src="assets/coffee-bean.webp" alt="">
-      <span class="bean-shadow"></span>
-      <span class="bean-impact" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    </div>
-    <div class="intro-neon">
-      <div class="neon-art">
-        <img class="neon-base" src="assets/gogol-wordmark.webp" alt="">
-        <img class="neon-halo" src="assets/gogol-wordmark.webp" alt="">
-        <span class="neon-letter" style="--clip-start:15.5%;--clip-end:22.7%;--delay:1.48s"><img src="assets/gogol-wordmark.webp" alt=""></span>
-        <span class="neon-letter" style="--clip-start:24.5%;--clip-end:35.2%;--delay:1.78s"><img src="assets/gogol-wordmark.webp" alt=""></span>
-        <span class="neon-letter" style="--clip-start:38%;--clip-end:45.2%;--delay:2.08s"><img src="assets/gogol-wordmark.webp" alt=""></span>
-        <span class="neon-letter" style="--clip-start:47%;--clip-end:58%;--delay:2.38s"><img src="assets/gogol-wordmark.webp" alt=""></span>
-        <span class="neon-letter" style="--clip-start:59%;--clip-end:70%;--delay:2.68s"><img src="assets/gogol-wordmark.webp" alt=""></span>
-        <span class="neon-letter" style="--clip-start:73%;--clip-end:80%;--delay:2.98s"><img src="assets/gogol-wordmark.webp" alt=""></span>
-      </div>
-    </div>
-    <div class="intro-logo"><img src="assets/gogol-logo-clean.webp" alt=""></div>
-    <div class="intro-sheen"></div>
+<div class="site-intro" id="site-intro" role="region" aria-label="Заставка кофейни Гоголь">
+  <div class="intro-light" aria-hidden="true"></div>
+  <div class="intro-neon" aria-hidden="true">
+    <!-- Original wordmark geometry, expressed once as clean, shared contours.
+         Impact anchors are on the top edge of these same strokes (14 units radius). -->
+    <svg class="neon-art" viewBox="330 220 1510 300" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="28">
+      <defs>
+        <path id="gogol-g1" d="M376 472V302 M376 262H502"/>
+        <ellipse id="gogol-o1" cx="690" cy="366" rx="107" ry="108"/>
+        <path id="gogol-g2" d="M896 472V302 M896 262H1022"/>
+        <ellipse id="gogol-o2" cx="1200" cy="366" rx="107" ry="108"/>
+        <path id="gogol-l" d="M1384 472L1467 290L1537 472 M1497 256L1581 472"/>
+        <path id="gogol-soft" d="M1656 258V472H1738C1824 472 1824 352 1738 352H1704"/>
+      </defs>
+      <g class="neon-base"><use href="#gogol-g1"/><use href="#gogol-o1"/><use href="#gogol-g2"/><use href="#gogol-o2"/><use href="#gogol-l"/><use href="#gogol-soft"/></g>
+      <g class="neon-letter" data-hit-x="439" data-hit-y="248"><use href="#gogol-g1"/></g>
+      <g class="neon-letter" data-hit-x="690" data-hit-y="244"><use href="#gogol-o1"/></g>
+      <g class="neon-letter" data-hit-x="959" data-hit-y="248"><use href="#gogol-g2"/></g>
+      <g class="neon-letter" data-hit-x="1200" data-hit-y="244"><use href="#gogol-o2"/></g>
+      <g class="neon-letter" data-hit-x="1497" data-hit-y="242"><use href="#gogol-l"/></g>
+      <g class="neon-letter" data-hit-x="1656" data-hit-y="244"><use href="#gogol-soft"/></g>
+    </svg>
   </div>
+  <div class="intro-beans" aria-hidden="true"></div>
+  <div class="intro-logo" aria-hidden="true"><img src="assets/gogol-logo-clean.webp" alt="" width="1024" height="1024" fetchpriority="high"></div>
+  <button class="intro-skip" type="button">Пропустить заставку <span aria-hidden="true">↗</span></button>
 </div>
 <a class="skip-link" href="#main">Перейти к содержимому</a>
 <header class="header" id="top"><div class="header-inner"><a class="brand brand-image" href="#top" aria-label="Гоголь — наверх"><span><img src="assets/gogol-logo-clean.webp" alt="Гоголь кофейня"></span></a><nav class="navigation" id="navigation" aria-label="Основная навигация"><a href="#about">О нас</a><a href="#menu">Меню</a><a href="#contact">Контакты</a></nav><a class="header-link" href="https://www.instagram.com/coffee_gogol/" target="_blank" rel="noopener noreferrer">НАШ INSTAGRAM</a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button></div></header>
