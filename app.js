@@ -1,19 +1,15 @@
 const intro = document.getElementById('site-intro');
 if (document.documentElement.classList.contains('intro-pending') && intro) {
   intro.setAttribute('aria-hidden', 'false');
-  const skipIntro = intro.querySelector('.intro-skip');
   const finishIntro = () => {
     if (!document.documentElement.classList.contains('intro-pending')) return;
     document.documentElement.classList.remove('intro-pending');
+    document.documentElement.classList.remove('intro-exiting');
     intro.setAttribute('aria-hidden', 'true');
-    try { sessionStorage.setItem('gogol-intro-seen', '1'); } catch (error) {}
-    skipIntro?.blur();
+    intro.remove();
   };
-  const introTimer = window.setTimeout(finishIntro, 4100);
-  skipIntro?.addEventListener('click', () => { window.clearTimeout(introTimer); finishIntro(); });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { window.clearTimeout(introTimer); finishIntro(); }
-  });
+  window.setTimeout(() => document.documentElement.classList.add('intro-exiting'), 4650);
+  window.setTimeout(finishIntro, 5300);
 } else if (intro) {
   intro.remove();
 }
