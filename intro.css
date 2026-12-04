@@ -5,7 +5,7 @@ body { min-width: min(320px, 100%); }
 .site-intro { display: none; }
 .intro-pending { overflow: hidden; }
 .intro-pending .site-intro { position: fixed; inset: 0; z-index: 1000; display: block; overflow: hidden; isolation: isolate; }
-.site-intro::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 43%, #302219 0%, #1b1918 58%, #111315 100%); opacity: var(--curtain, 1); }
+.intro-backdrop { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 43%, #302219 0%, #1b1918 58%, #111315 100%); }
 .intro-light { position: absolute; left: 50%; top: 45%; width: min(800px, 120vw); aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(ellipse, #c18b5026, #a3673010 40%, transparent 68%); opacity: var(--warmth, 0); pointer-events: none; }
 .intro-neon { position: absolute; top: 45%; left: 50%; width: min(680px, 86vw); aspect-ratio: 1510 / 300; transform: translate(-50%, -50%); }
 .neon-art { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -13,12 +13,15 @@ body { min-width: min(320px, 100%); }
 .neon-letter { stroke: #fff0d6; opacity: 0; filter: drop-shadow(0 0 5px #ffe0ac99) drop-shadow(0 0 17px #e9aa635c); }
 .intro-beans { position: absolute; inset: 0; pointer-events: none; }
 .intro-bean { position: absolute; top: 0; left: 0; max-width: none; opacity: 0; transform-origin: center; filter: drop-shadow(0 8px 7px #0009) drop-shadow(0 0 3px #dca06238); will-change: transform; }
-.intro-contact { position: absolute; top: 0; left: 0; width: 30px; height: 8px; border-radius: 50%; background: #eeb878; filter: blur(7px); opacity: 0; pointer-events: none; }
+.intro-contact { position: absolute; top: 0; left: 0; width: 30px; height: 8px; border-radius: 50%; background: radial-gradient(ellipse, #eeb878, transparent 70%); opacity: 0; pointer-events: none; }
 .intro-logo { position: absolute; top: 0; left: 0; width: min(390px, 76vw); aspect-ratio: 1; opacity: 0; transform-origin: 0 0; will-change: transform, opacity; }
 .intro-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .intro-logo-visual { position: relative; width: 100%; height: 100%; transform-origin: center; will-change: transform; }
+.intro-logo-halo { position: absolute; inset: -24%; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, transparent 20%, #dda56348 32%, #c28b4d24 44%, #bd82480a 58%, transparent 70%); opacity: 0; }
 .intro-logo-sheen { position: absolute; inset: 12%; border-radius: 50%; overflow: hidden; pointer-events: none; }
-.intro-logo-sheen::after { content: ""; position: absolute; inset: -50%; background: linear-gradient(115deg, transparent 40%, #ffe9c71a 46%, #fff8dfb3 50%, #ffe9c71a 54%, transparent 60%); transform: translateX(var(--sheen-x, -160%)); opacity: var(--sheen-opacity, 0); }
+.intro-logo-sheen-band, .intro-logo-sheen-soft { position: absolute; inset: -50%; opacity: 0; pointer-events: none; }
+.intro-logo-sheen-band { background: linear-gradient(115deg, transparent 30%, #b8c5d22e 40%, #e6edf7a6 46%, #ffffffdd 49%, #eef4ffc2 52%, #b1bdcf47 59%, transparent 69%); }
+.intro-logo-sheen-soft { background: linear-gradient(115deg, transparent 30%, #72839c47 43%, #dbe5f29e 51%, #ffffff80 56%, transparent 69%); }
 .intro-skip { position: absolute; bottom: max(25px, env(safe-area-inset-bottom)); right: max(24px, env(safe-area-inset-right)); color: #cabbab; background: #20191380; border: 1px solid #e5c4a12b; border-radius: 100px; padding: 12px 17px; font-size: 11px; }
 .intro-skip span { margin-left: 12px; color: #dfab79; }
 .intro-skip:hover { color: #fff0d6; border-color: #e5c4a166; }
@@ -26,7 +29,13 @@ body { min-width: min(320px, 100%); }
 .intro-exiting .header, .intro-exiting main, .intro-exiting footer { visibility: visible; }
 .intro-docking .header .brand-image img { visibility: hidden; }
 .intro-pending .hero-inner, .intro-pending .hero-photo { animation-play-state: paused; }
-.intro-exiting .hero-inner, .intro-exiting .hero-photo { animation-play-state: running; }
+/* Start the page's own zoom/entrance only once the intro has finished. */
+.intro-pending .hero-orbit, .intro-pending .bean-art { animation-play-state: paused; }
+@media (max-width: 700px), (pointer: coarse) {
+  .intro-bean { filter: none; }
+  .neon-letter { filter: drop-shadow(0 0 7px #e9aa6380); }
+  .intro-pending .header-inner, .intro-pending .hero-orbit, .intro-pending .button-ghost { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 .brand-image { display: grid; place-items: center; width: 68px; height: 68px; flex: none; background: none; border: 0; border-radius: 50%; overflow: visible; }
 .brand-image span { display: block; width: 100%; height: 100%; position: static; color: inherit; }
 .brand-image img { display: block; width: 100%; height: 100%; object-fit: contain; position: static; max-width: none; }

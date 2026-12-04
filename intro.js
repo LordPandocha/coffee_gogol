@@ -6,6 +6,11 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const logo = intro.querySelector('.intro-logo');
   const logoVisual = intro.querySelector('.intro-logo-visual');
+  const halo = intro.querySelector('.intro-logo-halo');
+  const sheen = intro.querySelector('.intro-logo-sheen-band');
+  const sheenSoft = intro.querySelector('.intro-logo-sheen-soft');
+  const backdrop = intro.querySelector('.intro-backdrop');
+  const light = intro.querySelector('.intro-light');
   const header = document.querySelector('.header .brand-image img');
   const svg = intro.querySelector('.neon-art');
   const word = intro.querySelector('.intro-neon');
@@ -25,10 +30,11 @@
   const clamp = value => Math.max(0, Math.min(1, value));
   const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
   const mix = (a, b, t) => a + (b - a) * t;
-  // Restore the original two layers of coffee-gold light, with a slow breathing peak.
+  // A prepainted radial light replaces large, rerasterized drop-shadow filters.
   function logoGlow(time, strength) {
     const pulse = Math.sin(Math.PI * Math.max(0, time) / 1300) ** 2;
-    return `drop-shadow(0 0 ${mix(32, 43, pulse)}px rgba(233,175,104,${mix(.4, .51, pulse) * strength})) drop-shadow(0 0 ${mix(75, 100, pulse)}px rgba(183,118,52,${mix(.32, .41, pulse) * strength}))`;
+    halo.style.opacity = String(mix(.65, 1, pulse) * strength);
+    halo.style.transform = `scale(${mix(.95, 1.06, pulse)})`;
   }
 
   function finish() {
@@ -44,7 +50,8 @@
     window.visualViewport?.removeEventListener('resize', invalidate);
     document.removeEventListener('visibilitychange', visibility);
     document.removeEventListener('keydown', onKey);
-    motion.removeEventListener('change', onMotion);
+    if (motion.removeEventListener) motion.removeEventListener('change', onMotion);
+    else motion.removeListener(onMotion);
     intro.remove();
     if (restoreFocus) header?.closest('a')?.focus({ preventScroll: true });
   }
@@ -63,7 +70,8 @@
   document.addEventListener('visibilitychange', visibility);
   window.addEventListener('resize', invalidate);
   window.visualViewport?.addEventListener('resize', invalidate);
-  motion.addEventListener('change', onMotion);
+  if (motion.addEventListener) motion.addEventListener('change', onMotion);
+  else motion.addListener(onMotion);
 
   // Fixed variations: natural motion, reproducible contacts, no random flicker.
   const settings = [
@@ -119,15 +127,13 @@
       target: { x: target.left - bounds.left, y: target.top - bounds.top, width: target.width, height: target.height },
     };
     beans.forEach(bean => {
-      const point = new DOMPoint(Number(bean.letter.dataset.hitX), Number(bean.letter.dataset.hitY)).matrixTransform(matrix);
+      const anchor = svg.createSVGPoint();
+      anchor.x = Number(bean.letter.dataset.hitX);
+      anchor.y = Number(bean.letter.dataset.hitY);
+      const point = anchor.matrixTransform(matrix);
       bean.hit = { x: point.x - bounds.left, y: point.y - bounds.top };
-      const angle = bean.tilt * Math.PI / 180;
-      let bottom = { x: 0, y: -Infinity };
-      silhouette.forEach(([x, y]) => {
-        const rotated = { x: (x * Math.cos(angle) - y * Math.sin(angle)) * size, y: (x * Math.sin(angle) + y * Math.cos(angle)) * size };
-        if (rotated.y > bottom.y) bottom = rotated;
-      });
-      bean.center = { x: bean.hit.x - bottom.x, y: bean.hit.y - bottom.y };
+      bean.center = { x: bean.hit.x - bean.bottom.x * size, y: bean.hit.y - bean.bottom.y * size };
+      bean.gone = false;
       bean.image.style.width = `${size}px`;
       bean.image.style.height = `${size * bean.image.naturalHeight / bean.image.naturalWidth}px`;
       bean.contact.style.transform = `translate(${bean.hit.x - 15}px, ${bean.hit.y - 4}px)`;
@@ -138,6 +144,7 @@
     let allGone = true;
     const { size, height } = geometry;
     beans.forEach((bean, index) => {
+      if (bean.gone) return;
       const age = time - bean.impact;
       const falling = clamp((age + bean.duration) / bean.duration);
       let x, y, angle;
@@ -155,6 +162,7 @@
       }
       const visible = age >= -bean.duration && y < height + size;
       if (age < 0 || visible) allGone = false;
+      bean.gone = age >= 260 && !visible;
       bean.image.style.opacity = visible ? '1' : '0';
       bean.image.style.transform = `translate(${x - size / 2}px, ${y - size * bean.image.naturalHeight / bean.image.naturalWidth / 2}px) rotate(${angle}deg)`;
       // Same time and same frame as the contact; intensity only increases.
@@ -165,23 +173,26 @@
   }
   function render(time) {
     if (dirty) measure();
-    if (renderBeans(time) && revealAt === null) revealAt = time + 120;
-    intro.style.setProperty('--warmth', String(.35 + .65 * smooth((time - 1000) / 1600)));
+    if (revealAt === null && renderBeans(time)) revealAt = time + 120;
+    light.style.opacity = String(.35 + .65 * smooth((time - 1000) / 1600));
     if (revealAt === null) return;
     const reveal = smooth((time - revealAt) / 620);
     word.style.opacity = String(1 - reveal);
     logo.style.opacity = String(reveal);
-    const flightAt = revealAt + 880;
-    // One warm reflection crosses the round badge as it appears, then fades away.
-    const sheen = clamp((time - revealAt - 180) / 850);
-    logo.style.setProperty('--sheen-x', `${mix(-160, 160, sheen)}%`);
-    logo.style.setProperty('--sheen-opacity', String(.56 * Math.sin(Math.PI * sheen)));
+    const flightAt = revealAt + 1120;
+    // The original diagonal pass, now with layered silver/pearl reflections.
+    // Write only to the two small moving layers, not inherited CSS variables.
+    const silver = clamp((time - revealAt - 160) / 1080);
+    sheen.style.transform = `translateX(${mix(-75, 75, silver)}%) rotate(9deg)`;
+    sheen.style.opacity = String(.72 * Math.sin(Math.PI * silver));
+    sheenSoft.style.transform = `translateX(${mix(65, -65, silver)}%) rotate(-12deg)`;
+    sheenSoft.style.opacity = String(.32 * Math.sin(Math.PI * silver));
     const progress = clamp((time - flightAt) / 900);
     const { logoX, logoY, logoSize, target } = geometry;
     logoVisual.style.transform = 'rotate(0deg)';
     if (time < flightAt) {
       logo.style.transform = `translate(${logoX}px, ${logoY}px) scale(${mix(.96, 1, reveal)}) rotate(${mix(-5, 0, reveal)}deg)`;
-      logo.style.filter = logoGlow(time - revealAt, reveal);
+      logoGlow(time - revealAt, reveal);
       return;
     }
     if (!flying) {
@@ -196,9 +207,9 @@
     const x = mix(logoX, target.x, eased);
     const y = mix(logoY, target.y, eased) - Math.sin(Math.PI * eased) * Math.min(45, geometry.height * .05);
     logo.style.transform = `translate(${x}px, ${y}px) scale(${mix(1, target.width / logoSize, eased)}, ${mix(1, target.height / logoSize, eased)})`;
-    logo.style.filter = logoGlow(time - revealAt, 1 - smooth(progress));
-    intro.style.setProperty('--curtain', String(1 - smooth(progress / .7)));
-    intro.style.setProperty('--warmth', String(1 - smooth(progress / .7)));
+    logoGlow(time - revealAt, 1 - smooth(progress));
+    backdrop.style.opacity = String(1 - smooth(progress / .7));
+    light.style.opacity = String(1 - smooth(progress / .7));
     skip.style.opacity = String(1 - smooth(progress / .4));
     // Identical source image, no opacity transition during the handoff.
     if (progress === 1) finish();
@@ -214,10 +225,29 @@
     if (!done) frame = requestAnimationFrame(tick);
   }
   readinessTimer = setTimeout(finish, 4500);
-  Promise.all([...beans.map(bean => bean.image.decode()), logo.querySelector('img').decode(), header.decode()])
+  function readyImage(image) {
+    if (image.decode) return image.decode();
+    if (image.complete) return image.naturalWidth ? Promise.resolve() : Promise.reject(new Error('Image failed'));
+    return new Promise((resolve, reject) => {
+      image.addEventListener('load', resolve, { once: true });
+      image.addEventListener('error', reject, { once: true });
+    });
+  }
+  Promise.all([...beans.map(bean => readyImage(bean.image)), readyImage(logo.querySelector('img')), readyImage(header)])
     .then(() => {
       if (done) return;
       silhouette = readSilhouette(beans[0].image);
+      // Cache normalized contact offsets once, rather than rescanning on phone rotation.
+      beans.forEach(bean => {
+        const angle = bean.tilt * Math.PI / 180;
+        const cos = Math.cos(angle), sin = Math.sin(angle);
+        bean.bottom = { x: 0, y: -Infinity };
+        silhouette.forEach(([x, y]) => {
+          const point = { x: x * cos - y * sin, y: x * sin + y * cos };
+          if (point.y > bean.bottom.y) bean.bottom = point;
+        });
+      });
+      silhouette = null;
       clearTimeout(readinessTimer);
       clearTimeout(window.introFallbackTimer);
       frame = requestAnimationFrame(tick);
