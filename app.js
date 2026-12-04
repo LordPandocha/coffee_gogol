@@ -23,4 +23,41 @@ if ('IntersectionObserver' in window) {
 } else {
   document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
 }
+const menuItems = [
+  { name: 'Эспрессо', category: 'coffee', caption: 'Коротко и насыщенно', tone: 'espresso', mark: 'Э' },
+  { name: 'Капучино', category: 'coffee', caption: 'Мягкий кофейный ритм', tone: 'cappuccino', mark: 'К' },
+  { name: 'Латте', category: 'coffee', caption: 'Когда хочется нежнее', tone: 'latte', mark: 'Л' },
+  { name: 'Флэт уайт', category: 'coffee', caption: 'Кофе в главной роли', tone: 'flat', mark: 'Ф' },
+  { name: 'Айс латте', category: 'other', caption: 'Прохлада с характером', tone: 'ice', mark: 'А' },
+  { name: 'Какао', category: 'other', caption: 'Тёплый и уютный', tone: 'cocoa', mark: 'К' },
+  { name: 'Чай', category: 'other', caption: 'Время замедлиться', tone: 'tea', mark: 'Ч' },
+  { name: 'Круассан', category: 'food', caption: 'К кофе и разговору', tone: 'croissant', mark: 'К' },
+  { name: 'Десерт', category: 'food', caption: 'Маленький повод остаться', tone: 'dessert', mark: 'Д' }
+];
+const grid = document.getElementById('dish-grid');
+const search = document.getElementById('menu-search');
+const empty = document.getElementById('menu-empty');
+let category = 'all';
+function renderMenu() {
+  const query = search.value.trim().toLocaleLowerCase('ru');
+  const visible = menuItems.filter(item => (category === 'all' || item.category === category) && (item.name.toLocaleLowerCase('ru').includes(query) || item.caption.toLocaleLowerCase('ru').includes(query)));
+  grid.replaceChildren(...visible.map(item => {
+    const card = document.createElement('article');
+    card.className = 'dish-card';
+    card.innerHTML = '<div class="dish-visual tone-' + item.tone + '"><span class="dish-mark" aria-hidden="true">' + item.mark + '</span><span class="dish-visual-label">ГОГОЛЬ / МЕНЮ</span></div><div class="dish-info"><span>' + (item.category === 'coffee' ? 'КОФЕ' : item.category === 'other' ? 'НАПИТКИ' : 'К КОФЕ') + '</span><h3>' + item.name + '</h3><p>' + item.caption + '</p></div>';
+    return card;
+  }));
+  empty.hidden = visible.length > 0;
+}
+document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
+  category = button.dataset.filter;
+  document.querySelectorAll('.filter').forEach(filter => {
+    const active = filter === button;
+    filter.classList.toggle('active', active);
+    filter.setAttribute('aria-pressed', String(active));
+  });
+  renderMenu();
+}));
+search.addEventListener('input', renderMenu);
+renderMenu();
 
