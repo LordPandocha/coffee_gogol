@@ -1,3 +1,22 @@
+const intro = document.getElementById('site-intro');
+if (document.documentElement.classList.contains('intro-pending') && intro) {
+  intro.setAttribute('aria-hidden', 'false');
+  const skipIntro = intro.querySelector('.intro-skip');
+  const finishIntro = () => {
+    if (!document.documentElement.classList.contains('intro-pending')) return;
+    document.documentElement.classList.remove('intro-pending');
+    intro.setAttribute('aria-hidden', 'true');
+    try { sessionStorage.setItem('gogol-intro-seen', '1'); } catch (error) {}
+    skipIntro?.blur();
+  };
+  const introTimer = window.setTimeout(finishIntro, 4100);
+  skipIntro?.addEventListener('click', () => { window.clearTimeout(introTimer); finishIntro(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { window.clearTimeout(introTimer); finishIntro(); }
+  });
+} else if (intro) {
+  intro.remove();
+}
 const toggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.navigation');
 toggle?.addEventListener('click', () => {

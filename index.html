@@ -5,8 +5,20 @@
 <title>Гоголь — кофейня</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="menu.css"><script src="app.js" defer></script>
+<script>try{if(!sessionStorage.getItem('gogol-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending')}catch(e){}</script>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="menu.css"><link rel="stylesheet" href="intro.css"><script src="app.js" defer></script>
 </head><body>
+<div class="site-intro" id="site-intro" role="dialog" aria-modal="true" aria-label="Заставка кофейни Гоголь" aria-hidden="true">
+  <div class="intro-grain" aria-hidden="true"></div>
+  <button class="intro-skip" type="button">Пропустить</button>
+  <div class="intro-stage" aria-hidden="true">
+    <div class="intro-drop"></div><div class="intro-ripple"></div>
+    <svg class="intro-word" viewBox="0 0 760 220" preserveAspectRatio="xMidYMid meet"><text x="50%" y="72%" text-anchor="middle">ГОГОЛЬ</text></svg>
+    <div class="intro-logo"><img src="assets/gogol-logo-reference.png" alt=""></div>
+    <div class="intro-wipe"></div>
+  </div>
+  <span class="intro-caption">КОФЕЙНЯ ГОГОЛЬ</span>
+</div>
 <a class="skip-link" href="#main">Перейти к содержимому</a>
 <header class="header" id="top"><div class="header-inner"><a class="brand" href="#top" aria-label="Гоголь — наверх">ГОГОЛЬ<small>КОФЕЙНЯ</small></a><nav class="navigation" id="navigation" aria-label="Основная навигация"><a href="#about">О нас</a><a href="#menu">Меню</a><a href="#contact">Контакты</a></nav><a class="header-link" href="https://www.instagram.com/coffee_gogol/" target="_blank" rel="noopener noreferrer">НАШ INSTAGRAM</a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button></div></header>
 <main id="main">
